@@ -7,18 +7,24 @@
     <template #header>
       <div class="flex align-items-center gap-3">
         <span class="p-dialog-title">{{ dataset ? dataset.name : $t('Loading') }}</span>
-        <Button v-if="!editMode" class="py-1 px-2" severity="info" text @click="togglePasswordInput">
-          Rediger datasæt
-          <i class="pi pi-file-edit ml-1"></i>
-        </Button>
-        <Button
-          class="w-2rem h-2rem"
-          severity="info"
-          text
-          rounded
-          icon="pi pi-sync"
-          @click="refreshDataset"
-          v-tooltip.bottom="'Hent nye ændringer'"
+        <template v-if="!dataset.is_example">
+          <Button v-if="!editMode" class="py-1 px-2" severity="info" text @click="togglePasswordInput">
+            Rediger datasæt
+            <i class="pi pi-file-edit ml-1"></i>
+          </Button>
+          <Button
+            class="w-2rem h-2rem"
+            severity="info"
+            text
+            rounded
+            icon="pi pi-sync"
+            @click="refreshDataset"
+            v-tooltip.bottom="'Hent nye ændringer'"
+          />
+        </template>
+        <Badge
+          v-if="dataset.is_example"
+          :value="$t('example')"
         />
       </div>
     </template>
@@ -107,6 +113,7 @@ import ShowDataset from "@/components/ShowDataset.vue";
 import { editDataset, getDatasetById, removeDataset, verifyPassword } from "@/api";
 import Tooltip from "primevue/tooltip";
 import OverlayPanel from "primevue/overlaypanel";
+import Badge from "primevue/badge";
 
 export default {
   name: "DatasetModal",
@@ -114,6 +121,7 @@ export default {
     EditDataset,
     ShowDataset,
     OverlayPanel,
+    Badge
   },
   directives: {
     tooltip: Tooltip,
