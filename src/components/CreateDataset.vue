@@ -347,9 +347,11 @@ export default {
         this.error = this.$t("emptyStartingSentences");
         return;
       }
-      const sentences = this.startingSentencesList.map((x) => {
-        return { text: x.text, value: 0 };
-      });
+      const sentences = this.startEmpty ?
+        [] :
+        this.startingSentencesList.map((x) => {
+          return { text: x.text, value: 0 };
+        });
       for (let x of sentences) {
         if (x.text.length == 0) {
           this.error = this.$t("emptySentences");
