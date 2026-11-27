@@ -1,22 +1,19 @@
 <template>
   <form @submit="checkDataset" class="edit-dataset-modal">
-    <div class="flex justify-content-center mb-5">
-      <FloatLabel>
+    <h3 class="mb-3">{{ $t("settings") }}</h3>
+    <div class="flex gap-6 mb-5 w-full align-items-end">
+      <div class="flex flex-column gap-2 flex-1">
         <label> {{ $t("datasetName") }} </label>
-        <InputText v-model="datasetCopy.name" />
-      </FloatLabel>
+        <InputText v-model="datasetCopy.name" class="w-full" />
+      </div>
+      <div class="flex align-items-center mb-2 gap-2 flex-1">
+        <label for="openToggle">{{ $t("createDataset.form.open.label") }}</label>
+        <InputSwitch v-model="datasetCopy.is_open" pt:input:id="openToggle" />
+      </div>
     </div>
-    <div class="flex justify-content-center mb-5 align-items-center">
-      <label class="mr-3">{{ $t("openDataset") }}</label>
-      <ToggleButton
-        v-model="datasetCopy.is_open"
-        :onLabel="$t('open')"
-        :offLabel="$t('closed')"
-        onIcon="pi pi-lock-open"
-        offIcon="pi pi-lock"
-        :aria-label="$t('openDataset')"
-      />
-    </div>
+
+    <h3>{{ $t("inputTexts") }} <small class="sentence-count">{{ $t("sentenceCount", { count: sentencesList.length }) }}</small></h3>
+
     <ul class="sentences">
       <li
         v-for="sentence in sentencesList.map((x, i) => {
@@ -117,6 +114,17 @@
 }
 
 .edit-dataset-modal {
+  label {
+    font-size: 0.95em;
+    font-weight: 600;
+  }
+
+  .sentence-count {
+    font-weight: normal;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+  }
+
   .sentences {
     list-style: none;
     padding: 0.5rem;

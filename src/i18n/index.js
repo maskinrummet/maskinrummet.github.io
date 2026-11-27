@@ -100,6 +100,7 @@ const messages = {
       "Text generation is the process of creating text, often accomplished in e.g. ChatGPT with the use of AI.",
     createANewDatasetIntro:
       "Here you can create a new dataset for use on the site. You can provide all the text, or make it open for others to contribute to. You can change this, or add/delete to the dataset at any time.<br><br>Each dataset has a password, which you can share with anyone who you'd also like to be able to edit it.<br><br><b>NOTE:</b> This is not a secure app, use silly passwords which you wouldn't mind being publicly available online.<br><br>In summary, datasets are:<ul><li>Editable</li><li>Deleteable</li><li>Password protected</li><li>Publicly visible</li></ul>",
+    settings: "Settings",
     datasetName: "Dataset name",
     datasetPassword: "Dataset password",
     confirmDatasetPassword: "Confirm dataset password",
@@ -604,6 +605,7 @@ const messages = {
       "Tekstgenerering er processen med at skabe tekst, som ofte udføres i f.eks. ChatGPT ved brug af AI.",
     createANewDatasetIntro:
       "Her kan du oprette et nyt datasæt til brug på siden. Du kan levere al teksten, eller gøre det åbent for andre at bidrage til. Du kan ændre dette eller tilføje/slette i datasættet når som helst.<br><br>Hvert datasæt har en adgangskode, som du kan dele med alle, du også gerne vil have mulighed for at redigere det.<br><br><b>BEMÆRK:</b> Dette er ikke en sikker app. Brug fjollede adgangskoder, som du ikke har noget imod bliver offentligt tilgængelige online.<br><br>Sammenfattende er datasæt:<ul><li>Redigerbare</li><li>Slettelige</li><li>Adgangskodebeskyttede</li><li>Offentligt synlige</li></ul>",
+    settings: "Indstillinger",
     datasetName: "Datasætnavn",
     datasetPassword: "Datasæt adgangskode",
     confirmDatasetPassword: "Bekræft datasæt adgangskode",
