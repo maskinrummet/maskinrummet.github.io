@@ -166,6 +166,7 @@ export default {
       createVisible: false,
       createdDataset: null,
       loading: false,
+      isNewlyCreated: false,
     };
   },
   methods: {
@@ -180,6 +181,7 @@ export default {
       );
       this.loading = false;
       await this.$nextTick();
+      this.$refs.datasetModalSD.onPasswordCorrect(dataset.password);
       this.showDatasetModal();
     },
     showDatasetModal() {

@@ -203,16 +203,18 @@ export default {
     async submitPassword() {
       try {
         await verifyPassword(this.dataset.id, this.passwordInput);
-  
-        this.editMode = true;
-        this.$refs.passwordInput.hide();
-        this.passwordError = null;
-        this.password = this.passwordInput;
-        this.passwordInput = "";
+        this.onPasswordCorrect(this.passwordInput);
       } catch (error) {
         this.passwordError = this.$t("passwordVerificationFailed");
       }
     },
+    onPasswordCorrect(password) {
+      this.editMode = true;
+      this.$refs.passwordInput?.hide();
+      this.passwordError = null;
+      this.password = password;
+      this.passwordInput = "";
+    }
   },
   computed: {
     datasetName() {
