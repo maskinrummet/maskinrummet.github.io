@@ -52,6 +52,7 @@
             :feedback="false"
             toggleMask
             v-model="passwordInput"
+            @keydown.enter.exact="submitPassword"
           />
           <Button
             icon="pi pi-arrow-right"
