@@ -8,7 +8,7 @@
     <template #header>
       <div class="flex align-items-center gap-3">
         <span class="p-dialog-title">{{ dataset ? dataset.name : $t('Loading') }}</span>
-        <template v-if="!dataset.is_example">
+        <template v-if="!dataset?.is_example">
           <Button v-if="!editMode" class="py-1 px-2" severity="info" text @click="togglePasswordInput">
             Rediger datasæt
             <i class="pi pi-file-edit ml-1"></i>
@@ -24,7 +24,7 @@
           />
         </template>
         <Badge
-          v-if="dataset.is_example"
+          v-else
           :value="$t('example')"
         />
       </div>
