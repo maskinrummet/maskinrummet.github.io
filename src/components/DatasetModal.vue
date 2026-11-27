@@ -3,6 +3,7 @@
     v-model:visible="visible"
     class="w-9"
     modal
+    :draggable="false"
   >
     <template #header>
       <div class="flex align-items-center gap-3">

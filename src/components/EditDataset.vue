@@ -129,7 +129,7 @@
     list-style: none;
     padding: 0.5rem;
     margin: 0;
-    max-height: min(600px, 60vh);
+    max-height: min(600px, 40vh);
     overflow-y: auto;
     border: 1px solid var(--surface-border);
     border-radius: 0.375rem;
