@@ -1,5 +1,5 @@
 <template>
-  <form @submit="checkDataset">
+  <form @submit="checkDataset" class="edit-dataset-modal">
     <div class="flex justify-content-center mb-5">
       <FloatLabel>
         <label> {{ $t("datasetName") }} </label>
@@ -17,93 +17,75 @@
         :aria-label="$t('openDataset')"
       />
     </div>
-    <DataTable
-      :value="
-        sentencesList.map((x, i) => {
+    <ul class="sentences">
+      <li
+        v-for="sentence in sentencesList.map((x, i) => {
           return { ...x, pos: i };
-        })
-      "
-      size="small"
-      paginator
-      :rows="numRows"
-      editMode="row"
-      v-model:editingRows="editingRows"
-      @row-edit-save="onRowEditSave"
-      @row-edit-init="error = null"
-      v-model:first="first"
-      @page="
-        ({ first }) => {
-          /*TODO: what happens if they change page while editing?           if (editingRows.length !== 0) {
-            this.error = $t('unsavedEdits');
-            return;
-          } */
-          this.first = first;
-        }
-      "
-    >
-      <template #empty
-        ><div class="text-center">{{ $t("emptyDataset") }}</div></template
+        })"
+        :key="sentence.text" class="sentence"
       >
-      <Column field="text" :header="$t('sentence')" style="max-width: 80%">
-        <template #editor="{ data, field }">
-          <form
-            @submit="
-              (e) => {
-                e.preventDefault();
-                onRowEditSave({
-                  newData: data,
-                  originalEvent: { preventDefault: () => {} },
-                });
-              }
-            "
-          >
-            <InputText
-              v-model="data[field]"
-              :class="
-                data[field] && data[field].length < 250 ? '' : 'p-invalid'
-              "
-              class="w-full"
+        <span
+          v-if="!isEditingRow(sentence.pos)"
+          class="text"
+        >
+          {{ sentence.text }}
+        </span>
+
+        <Textarea
+          v-else
+          v-model="sentence.text"
+          :class="sentence.text && sentence.text.length < 250 ? '' : 'p-invalid'"
+          class="w-full sentence-edit"
+          @keydown.enter.prevent
+          @keyup.enter="e => onRowEditSave({ newData: sentence, originalEvent: e })"
+          :rows="1"
+          autoResize
+          autofocus
+        />
+
+        <div class="row-actions">
+          <template v-if="!isEditingRow(sentence.pos)">
+            <Button
+              @click="() => editingRows.push(sentence)"
+              icon="pi pi-pencil"
+              severity="secondary"
+              text
+              rounded
             />
-          </form>
-        </template>
-        <template #body="{ data, field }"
-          ><TruncatedText :text="data[field]" :maxSize="50"></TruncatedText
-        ></template>
-      </Column>
-      <Column
-        :rowEditor="true"
-        class="w-2"
-        style="min-width: 8rem"
-        bodyStyle="text-align:center"
-      ></Column>
-      <Column class="w-1">
-        <template #body="{ data }">
-          <Button
-            severity="danger"
-            icon="pi pi-trash"
-            class="w-full"
-            :disabled="editingRows.map((x) => x.pos).includes(data.pos)"
-            @click="
-              () => {
-                if (data.id) deletedIds.push(data.id);
-                for (r of editingRows) {
-                  if (r.pos > data.pos) {
-                    r.pos = r.pos - 1;
-                  }
-                }
-                sentencesList.splice(data.pos, 1);
-              }
-            "
-          ></Button>
-        </template>
-      </Column>
-      <template #footer>
-        <DatasetBulkInsert
-          @update:sentences="onSentenceInserted"
-          @update:error="error = $event"
-        ></DatasetBulkInsert>
-      </template>
-    </DataTable>
+            <Button
+              severity="danger"
+              icon="pi pi-trash"
+              text
+              rounded
+              @click="() => deleteRow(sentence)"
+            />
+          </template>
+          <template v-else>
+            <Button 
+              @click="e => onRowEditSave({ newData: sentence, originalEvent: e })"
+              icon="pi pi-check"
+              severity="success"
+              text
+              rounded
+            />
+            <Button
+              @click="() => this.stopEditingRow(sentence.pos)"
+              icon="pi pi-times"
+              severity="danger"
+              text
+              rounded
+            />
+          </template>
+        </div>
+      </li>
+      <p v-if="!sentencesList.length" class="empty-dataset">{{ $t("emptyDataset") }}</p>
+    </ul>
+
+    <DatasetBulkInsert
+      @update:sentences="onSentenceInserted"
+      @update:error="error = $event"
+    ></DatasetBulkInsert>
+
     <transition-group name="p-message" tag="div">
       <Message severity="error" v-if="error" :closable="false">
         <template #container
@@ -133,16 +115,77 @@
   font-size: 1rem !important;
   font-weight: normal !important;
 }
+
+.edit-dataset-modal {
+  .sentences {
+    list-style: none;
+    padding: 0.5rem;
+    margin: 0;
+    max-height: min(600px, 60vh);
+    overflow-y: auto;
+    border: 1px solid var(--surface-border);
+    border-radius: 0.375rem;
+  
+    
+    .empty-dataset {
+      font-style: italic;
+      text-align: center;
+      font-weight: 500;
+    }
+    
+    .sentence {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0 0.5rem;
+      border-bottom: 1px solid var(--surface-border);
+      min-height: 40px;
+      align-items: center;
+      
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:has(.sentence-edit) {
+        padding: 0.2rem 0.5rem 0.2rem 0;
+      }
+
+      .text {
+        padding: 0.5rem 0;
+      }
+
+      .sentence-edit {
+        padding: 0.3rem 0.5rem;
+      }
+      
+      &:hover .row-actions,
+      &:has(.sentence-edit) .row-actions,
+      &:focus-within .row-actions {
+        opacity: 1;
+      }
+  
+      .row-actions {
+        display: flex;
+        gap: 0.5rem;
+        opacity: 0;
+  
+        button {
+          width: 1.75rem;
+          height: 1.75rem;
+        }
+      }
+    }
+
+  }
+}
 </style>
 
 <script>
-import TruncatedText from "./TruncatedText.vue";
 import DatasetBulkInsert from "@/components/DatasetBulkInsert.vue";
 
 export default {
   name: "EditDataset",
   components: {
-    TruncatedText,
     DatasetBulkInsert,
   },
   props: {
@@ -161,7 +204,6 @@ export default {
   },
   data() {
     return {
-      first: 0,
       datasetCopy: { ...this.dataset },
       error: "",
       sentencesList: this.dataset.sentences.map((x) => {
@@ -175,7 +217,6 @@ export default {
   methods: {
     onSentenceInserted(newSentence) {
       this.sentencesList.push(...newSentence.map((x) => ({ text: x, value: 0 })));
-      this.first = Math.floor((this.sentencesList.length - 1) / 10) * 10;
     },
     checkDataset(e) {
       e.preventDefault();
@@ -219,15 +260,27 @@ export default {
       });
     },
     onRowEditSave({ newData, originalEvent }) {
-      this.editingRows = this.editingRows.filter((x) => x.pos != newData.pos);
-      if (!newData.text || newData.text.length >= 250) {
+      const normalizedText = newData.text.replaceAll('\n', ' ').trim();
+      newData.text = normalizedText;
+      if (!normalizedText || normalizedText.length >= 250) {
         originalEvent.preventDefault();
         this.error = this.$i18n.t(
-          !newData.text ? "emptySentences" : "longSentences"
+          !normalizedText ? "emptySentences" : "longSentences"
         );
         return;
       }
+      this.stopEditingRow(newData.pos);
       this.sentencesList[newData.pos] = newData;
+    },
+    stopEditingRow(pos) {
+      this.editingRows = this.editingRows.filter((x) => x.pos != pos);
+    },
+    isEditingRow(pos) {
+      return this.editingRows.map((x) => x.pos).includes(pos);
+    },
+    deleteRow(data) {
+      if (data.id) this.deletedIds.push(data.id);
+      this.sentencesList.splice(data.pos, 1);
     },
     confirmDelete() {
       if (window.confirm(this.$i18n.t("areYouSureDelete")))

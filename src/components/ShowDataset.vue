@@ -1,26 +1,50 @@
 <template>
-  <div v-if="inputTexts">
-    <DataTable :value="inputTexts" size="small" paginator :rows="10">
-      <template #empty
-        ><div class="text-center">{{ $t("emptyDataset") }}</div></template
-      >
-      <Column field="text"
-        ><template #header>
-          <div class="flex justify-content-between w-full">
-            <div class="flex">{{ $t("inputTexts") }}</div>
-            <div class="flex">
-              <Tag :severity="open ? 'success' : 'danger'">{{
-                open ? $t("openForInput") : $t("closedForInput")
-              }}</Tag>
-            </div>
-          </div>
-        </template>
-        ></Column
-      >
-    </DataTable>
+  <div v-if="inputTexts" class="dataset-sentences">
+    <h4>{{ $t("inputTexts") }} <small class="sentence-count">{{ $t("sentenceCount", { count: inputTexts.length }) }}</small></h4>
+    <ul class="sentences">
+      <li v-for="sentence in inputTexts" :key="sentence.text" class="sentence">
+        {{ sentence.text }}
+      </li>
+      <p v-if="!inputTexts.length" class="empty-dataset">{{ $t("emptyDataset") }}</p>
+    </ul>
   </div>
   <div v-else>{{ $t("loading") }}</div>
 </template>
+
+<style>
+.dataset-sentences {
+  .sentence-count {
+    font-weight: normal;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+  }
+
+  .sentences {
+    list-style: none;
+    padding: 0.5rem;
+    margin: 0;
+    max-height: min(600px, 60vh);
+    overflow-y: auto;
+    border: 1px solid var(--surface-border);
+    border-radius: 0.375rem;
+  
+    .empty-dataset {
+      font-style: italic;
+      text-align: center;
+      font-weight: 500;
+    }
+  
+    .sentence {
+      padding: 0.5rem;
+      border-bottom: 1px solid var(--surface-border);
+  
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}
+</style>
 
 <script>
 
@@ -39,7 +63,7 @@ export default {
     },
   },
   data() {
-    return { };
+    return {};
   },
   computed: {
     inputTexts() {

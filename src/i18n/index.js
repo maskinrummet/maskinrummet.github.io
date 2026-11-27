@@ -151,7 +151,8 @@ const messages = {
     noDatasetSelected: "No dataset selected",
     datasetSelectionExplanation:
       "In this activity we will use a dataset to generate and summarise text. You can create your own dataset, create a dataset which others can contribute to, or use one of the available datasets.",
-    inputTexts: "Input Sentences",
+    inputTexts: "Sentences in the dataset",
+    sentenceCount: "({count} sentences) | ({count} sentences)",
     deleteDataset: "Delete Dataset",
     refreshDataset: "Get new changes",
     saveChanges: "Save changes",
@@ -655,7 +656,8 @@ const messages = {
     noDatasetSelected: "Intet datasæt valgt",
     datasetSelectionExplanation:
       "I denne aktivitet vil vi bruge et datasæt til at generere og opsummere tekst. Du kan oprette dit eget datasæt, oprette et datasæt som andre kan bidrage til, eller bruge et af de tilgængelige datasæt.",
-    inputTexts: "Indsendte sætninger",
+    inputTexts: "Sætninger i datasættet",
+    sentenceCount: "({count} sætninger) | ({count} sætninger)",
     deleteDataset: "Slet Datasæt",
     refreshDataset: "Hent nye ændringer",
     saveChanges: "Gem ændringer",
