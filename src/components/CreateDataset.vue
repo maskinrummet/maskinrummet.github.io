@@ -248,17 +248,10 @@
       .sentence-edit {
         padding: 0.3rem 0.5rem;
       }
-      
-      &:hover .row-actions,
-      &:has(.sentence-edit) .row-actions,
-      &:focus-within .row-actions {
-        opacity: 1;
-      }
-  
+
       .row-actions {
         display: flex;
         gap: 0.5rem;
-        opacity: 0;
   
         button {
           width: 1.75rem;

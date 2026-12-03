@@ -48,6 +48,7 @@
               severity="secondary"
               text
               rounded
+              class="edit"
             />
             <Button
               severity="danger"
@@ -172,17 +173,11 @@
       .sentence-edit {
         padding: 0.3rem 0.5rem;
       }
-      
-      &:hover .row-actions,
-      &:has(.sentence-edit) .row-actions,
-      &:focus-within .row-actions {
-        opacity: 1;
-      }
-  
+
       .row-actions {
         display: flex;
         gap: 0.5rem;
-        opacity: 0;
+        transition: all 100ms ease-in-out;
   
         button {
           width: 1.75rem;
