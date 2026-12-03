@@ -133,7 +133,14 @@
     overflow-y: auto;
     border: 1px solid var(--surface-border);
     border-radius: 0.375rem;
-  
+
+    @media (max-height: 1400px) {
+      max-height: min(600px, 35vh);
+    }
+
+    @media (max-height: 1000px) {
+      max-height: min(600px, 25vh);
+    }
     
     .empty-dataset {
       font-style: italic;
