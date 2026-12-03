@@ -1,20 +1,24 @@
 <template>
   <p class="mt-0">{{ $t("createDataset.subtitle") }}</p>
   <form @submit="checkDataset" class="create-dataset-form">
-    <div class="row">
-        <div class="field">
-          <label for="datasetName"> {{ $t("createDataset.form.name.label") }} </label>
-          <InputText
-            id="datasetName"
-            v-model="datasetName"
-            :placeholder="$t('createDataset.form.name.placeholder')"
-          />
-        </div>
+    <div class="row flex flex-row align-items-end gap-3">
+      <div class="field">
+        <label for="datasetName"> {{ $t("createDataset.form.name.label") }} </label>
+        <InputText
+          id="datasetName"
+          v-model="datasetName"
+          :placeholder="$t('createDataset.form.name.placeholder')"
+        />
+      </div>
+      <div class="field horizontal mb-4">
+        <label for="openToggle">{{ $t("createDataset.form.open.label") }}</label>
+        <InputSwitch v-model="open" pt:input:id="openToggle" />
+      </div>
     </div>
     <div class="row">
       <div class="field">
           <label for="datasetPassword"> {{ $t("createDataset.form.password.label") }} </label>
-          <div class="flex gap-2 w-full">
+          <div class="flex gap-3 w-full">
             <Password
               id="datasetPassword"
               v-model="password"
@@ -29,25 +33,7 @@
           </div>
         </div>
     </div>
-    <div class="row">
-      <div class="field horizontal">
-        <label for="openToggle">{{ $t("createDataset.form.open.label") }}</label>
-        <InputSwitch v-model="open" pt:input:id="openToggle" />
-      </div>
-    </div>
-    <div class="row">
-      <div class="field">
-        <label for="initialContent">{{ $t("createDataset.form.content.label") }}</label>
-        <SelectButton
-          v-model="initialContent"
-          :options="initialContentOptions"
-          optionLabel="label"
-          optionValue="value"
-          :allow-empty="false"
-        />
-      </div>
-    </div>
-    <div v-if="!startEmpty" class="starting-sentences">
+    <div class="starting-sentences">
       <div class="flex my-4">
         <strong>{{ $t("startingSentences") }}</strong>
       </div>
@@ -155,7 +141,7 @@
 
 .create-dataset-form {
   .row {
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
   }
 
   .field {
@@ -267,14 +253,12 @@
 <script>
 import InputSwitch from "primevue/inputswitch";
 import DatasetBulkInsert from "./DatasetBulkInsert.vue";
-import SelectButton from "primevue/selectbutton";
 
 export default {
   name: "CreateDataset",
   components: {
     DatasetBulkInsert,
-    InputSwitch,
-    SelectButton
+    InputSwitch
   },
   data() {
     return {
@@ -286,11 +270,6 @@ export default {
       error: "",
       editingRows: [],
       first: 0,
-      initialContentOptions: [
-        { label: this.$t("createDataset.form.content.options.empty"), value: "empty" },
-        { label: this.$t("createDataset.form.content.options.notEmpty"), value: "notEmpty" }
-      ],
-      initialContent: "empty",
     };
   },
   methods: {
@@ -336,13 +315,11 @@ export default {
         this.error = this.$t("passwordMismatch");
         return;
       }
-      if (!this.startEmpty && this.startingSentencesList.length === 0) {
+      if (this.startingSentencesList.length === 0) {
         this.error = this.$t("emptyStartingSentences");
         return;
       }
-      const sentences = this.startEmpty ?
-        [] :
-        this.startingSentencesList.map((x) => {
+      const sentences = this.startingSentencesList.map((x) => {
           return { text: x.text, value: 0 };
         });
       for (let x of sentences) {
@@ -384,11 +361,6 @@ export default {
     },
     deleteRow(data) {
       this.startingSentencesList.splice(data.pos, 1);
-    },
-  },
-  computed: {
-    startEmpty() {
-      return this.initialContent === "empty";
     },
   }
 };
