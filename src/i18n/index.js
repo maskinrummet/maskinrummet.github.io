@@ -127,6 +127,7 @@ const messages = {
     areYouSureDelete:
       "Are you sure you want to delete the entire dataset permanently?",
     add: "Add",
+    inputSentencePlaceholder: "Write a sentence here",
     emptyDatasetName: "You need to provide a dataset name",
     longDatasetName: "The dataset name is too long (max 50 characters)",
     emptyPassword: "You need to provide a password for the dataset",
@@ -633,6 +634,7 @@ const messages = {
     areYouSureDelete:
       "Er du sikker på, at du vil slette hele datasættet permanent?",
     add: "Tilføj",
+    inputSentencePlaceholder: "Skriv en sætning her",
     emptyDatasetName: "Du skal angive et datasætnavn",
     longDatasetName: "Datasætnavnet er for langt (maks 50 tegn)",
     emptyPassword: "Du skal angive en adgangskode til datasættet",

@@ -56,6 +56,7 @@
         >
           <InputText
             v-model="textInput"
+            :placeholder="$t('inputSentencePlaceholder')"
             class="w-full"
           />
         </form>
